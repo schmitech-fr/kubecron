@@ -6,11 +6,25 @@ All notable changes to KubeCron are documented here.
 
 ## [Unreleased]
 
+_Nothing yet._
+
+---
+
+## [0.5.2] - 2026-12-11
+
 ### Added
 
 - Chart: optional `ServiceMonitor` (`serviceMonitor.enabled`, off by default) for
   the Prometheus operator. In `mode: server` with an API token it scrapes with that
-  token, since `/metrics` is then behind the bearer.
+  token, since `/metrics` is then behind the bearer (PR #61).
+
+### Security
+
+- `golang.org/x/net` v0.62.0 → v0.65.0 (GO-2026-7051, GO-2026-7052) and
+  `github.com/go-jose/go-jose/v4` v4.1.4 → v4.1.9 (GO-2026-6810, GO-2026-6812,
+  GO-2026-6813), PR #62.
+- Built with Go 1.27.5 (standard-library fixes GO-2026-7038, GO-2026-7049,
+  GO-2026-7051, GO-2026-7052); CI pinned to 1.27.5.
 
 ---
 
