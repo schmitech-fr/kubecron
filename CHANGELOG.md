@@ -6,7 +6,11 @@ All notable changes to KubeCron are documented here.
 
 ## [Unreleased]
 
-_Nothing yet._
+### Added
+
+- Chart: optional `ServiceMonitor` (`serviceMonitor.enabled`, off by default) for
+  the Prometheus operator. In `mode: server` with an API token it scrapes with that
+  token, since `/metrics` is then behind the bearer.
 
 ---
 
