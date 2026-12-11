@@ -1,0 +1,38 @@
+{{- if .Values.serviceMonitor.enabled }}
+{{- $secret := include "kubecron.apiTokenSecretName" . }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "kubecron.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "kubecron.labels" . | nindent 4 }}
+    {{- with .Values.serviceMonitor.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "kubecron.selectorLabels" . | nindent 6 }}
+  namespaceSelector:
+    matchNames:
+      - {{ .Release.Namespace }}
+  endpoints:
+    - port: http
+      path: /metrics
+      {{- with .Values.serviceMonitor.interval }}
+      interval: {{ . }}
+      {{- end }}
+      {{- with .Values.serviceMonitor.scrapeTimeout }}
+      scrapeTimeout: {{ . }}
+      {{- end }}
+      {{- /* In mode: server with an API token, /metrics sits behind the same
+             bearer as /api/v1 (AUDIT SEC-30); in mode: ui it is auth-exempt. */}}
+      {{- if and (eq (include "kubecron.mode" .) "server") $secret }}
+      authorization:
+        type: Bearer
+        credentials:
+          name: {{ $secret }}
+          key: api-token
+      {{- end }}
+{{- end }}

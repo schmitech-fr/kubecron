@@ -93,6 +93,17 @@ alerts:
     from: ""
     to: ""             # comma-separated
 
+# ServiceMonitor for the Prometheus operator (kube-prometheus-stack), scraping
+# /metrics on the Service's http port. Needs the monitoring.coreos.com CRDs. In
+# mode: server with an API token it sends that token, since /metrics is then
+# behind the bearer; in mode: ui /metrics is unauthenticated (AUDIT SEC-29).
+serviceMonitor:
+  enabled: false
+  interval: 30s
+  scrapeTimeout: ""
+  # Extra labels, for a Prometheus that selects ServiceMonitors by label.
+  labels: {}
+
 # Grafana dashboard for the kubecron_* metrics, shipped as a ConfigMap that the
 # Grafana sidecar (kube-prometheus-stack, grafana chart) picks up by label. The
 # same JSON is in charts/kubecron/dashboards/kubecron.json for a manual import.

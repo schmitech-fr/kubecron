@@ -122,6 +122,7 @@ Key Helm values:
 | `alerts.smtp.host` | _(empty)_ | SMTP destination; also `port`, `username`, `password`, `from`, `to` |
 | `alerts.baseURL` | _(empty)_ | Dashboard URL, to link each alert to its run |
 | `grafana.dashboard.enabled` | `false` | Ship the Grafana dashboard as a sidecar-labelled ConfigMap |
+| `serviceMonitor.enabled` | `false` | Create a Prometheus-operator `ServiceMonitor` for `/metrics` (sends the API token in `server` mode) |
 
 > ⚠️ **Exposing KubeCron requires authentication.**
 > KubeCron has no authentication of its own: with `oidc.enabled=false`, *every*
